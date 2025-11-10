@@ -1,3 +1,5 @@
+role = "admin"
+
 function setGaugeColor(id, color) {
   const gauge = document.getElementById(id);
   gauge.style.background = color;
@@ -5,8 +7,7 @@ function setGaugeColor(id, color) {
 
 function setGaugeValue(id, value) {
   const gauge = document.getElementById(id);
-  const valueElement = gauge.querySelector('.gauge-cover h2');
-  valueElement.textContent = value;
+  gauge.value = value;
 }
 
 function setJournal(id, text) {
@@ -22,11 +23,17 @@ setGaugeColor('temperature', 'tomato');
 setGaugeColor('breathing', 'powderblue');
 
 // Set Value
-setGaugeValue('pulse', 96)
-setGaugeValue('bloodpressure', 124);
-setGaugeValue('oxygen', 94);
-setGaugeValue('temperature', 37);
-setGaugeValue('breathing', 12);
+setGaugeValue('pulse-text', 96)
+setGaugeValue('bloodpressure-text', 124);
+setGaugeValue('oxygen-text', 94);
+setGaugeValue('temperature-text', 37);
+setGaugeValue('breathing-text', 12);
 
 // Set Journal
 setJournal('journal', 'Some test text')
+
+if (role == "admin")
+  input_fields = document.querySelectorAll("input");
+  input_fields.forEach(elm => {
+    elm.removeAttribute("readonly")
+  });
