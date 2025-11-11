@@ -1,5 +1,12 @@
 role = "admin"
 
+if (role == "admin") {
+  input_fields = document.querySelectorAll("input");
+  input_fields.forEach(elm => {
+    elm.removeAttribute("readonly")
+  });
+}
+
 function setGaugeColor(id, color) {
   const gauge = document.getElementById(id);
   gauge.style.background = color;
@@ -32,8 +39,7 @@ setGaugeValue('breathing-text', 12);
 // Set Journal
 setJournal('journal', 'Some test text')
 
-if (role == "admin")
-  input_fields = document.querySelectorAll("input");
-  input_fields.forEach(elm => {
-    elm.removeAttribute("readonly")
-  });
+
+
+
+
