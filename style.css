@@ -43,11 +43,21 @@
 
 .gauge-cover input {
   display: block;
-  width: 40px;
+  width: 55px;
   font-size: 20px;
   font-weight: normal;
   margin-bottom: 0;
   text-align: center;
+  border: none;
+  outline: none;
+  background: transparent;
+}
+
+/* Force arrows visible */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  opacity: 1;
+  display: block;
 }
 
 .gauge-cover p {
