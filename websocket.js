@@ -7,7 +7,7 @@ socket.onopen = function(event) {
 socket.onmessage = function(event) {
     const response = JSON.parse(event.data);
     console.log(response)
-    document.getElementById(response.id).value = response.message;
+    document.getElementById(response.payload.id).value = response.payload.message;
 };
 
 socket.onclose = function(event) {
