@@ -1,10 +1,9 @@
-const createAccountButton = document.getElementById('create-account-btn');
-const toLogin = document.getElementById('move-to-login');
-const username = document.getElementById('username');
+const loginButton = document.getElementById('login-btn');
 const email = document.getElementById('email');
 const pwd = document.getElementById('password');
 const msg = document.getElementById('message');
 const toggle = document.getElementById('togglePwd');
+const create = document.getElementById('create-account');
 
 const url = "https://backend-git-2-beds2bytes-backend.2.rahtiapp.fi/users/";
 
@@ -15,32 +14,32 @@ toggle.addEventListener('click', () => {
     toggle.setAttribute('aria-pressed', String(isPwd));
 });
 
-createAccountButton.addEventListener('click', async () => {
+loginButton.addEventListener('click', async (e) => {
     try {
-        const response = await fetch(url, {
+        const response = await fetch(url + "login?email=" + email.value + "&password=" + pwd.value, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                "username": username.value,
-                "email": email.value,
-                "password": pwd.value,
-                "role": "student"
-            })
+            }
         });
 
         if (!response.ok) {
-            if (response.status === 400) {
-                throw new Error("Email already in use.");
+            if (response.status === 404) {
+                throw new Error("User not found.");
+            } else if (response.status === 401) {
+                throw new Error("Email or password wrong.");
             } else {
                 throw new Error("Something went wrong.");
             }
-        };
+        }
 
         const data = await response.json();
         console.log(data)
-        showMessage("Användare " + data.username + " skapad", false)
+        showMessage("Välkommen " + email.value, false)
+
+        const token = data.access_token;
+        localStorage.setItem("jwt", token);
+        window.location.href = "../dashboard/dashboard.html"
 
     } catch (error) {
         console.error("Login failed:", error.message);
@@ -48,9 +47,9 @@ createAccountButton.addEventListener('click', async () => {
     }
 });
 
-toLogin.addEventListener('click', () => {
-    window.location.href = "./index.html"
-})
+create.addEventListener('click', () => {
+    window.location.href = "./register.html"
+});
 
 function showMessage(text, isError) {
     msg.textContent = text;

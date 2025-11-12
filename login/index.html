@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distansvård</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+
+<body>
+    <main class="card" role="main">
+        <h1>Distansvård - inloggninsportal</h1>
+        <div id="loginForm" autocomplete="on">
+            <label for="email">E-post</label>
+            <input id="email" name="email" type="email" required aria-required="true" placeholder="namn@email.com">
+
+
+            <label for="password">Lösenord</label>
+            <div class="row">
+                <input id="password" name="password" type="password" required aria-required="true"
+                    placeholder="Skriv ditt lösenord">
+                <button type="button" class="show-toggle" id="togglePwd" aria-pressed="false">Visa</button>
+            </div>
+
+
+            <div class="actions">
+                <button type="button" class="primary" id="login-btn">Logga in</button>
+            </div>
+
+
+            <p id="message" class="msg hidden" role="status" aria-live="polite"></p>
+        </div>
+        <div class="actions">
+            <button type="button" class="secondary" id="create-account">Skapa ett konto</button>
+        </div>
+
+    </main>
+
+
+
+    <script src="main.js"></script>
+</body>
+
+</html>
