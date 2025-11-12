@@ -39,7 +39,7 @@ loginButton.addEventListener('click', async (e) => {
 
         const token = data.access_token;
         localStorage.setItem("jwt", token);
-        window.location.href = "../dashboard/dashboard.html"
+        window.location.href = "../dashboard"
 
     } catch (error) {
         console.error("Login failed:", error.message);
