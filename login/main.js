@@ -10,7 +10,7 @@ const url = "https://backend-git-2-beds2bytes-backend.2.rahtiapp.fi/users/";
 toggle.addEventListener('click', () => {
     const isPwd = pwd.type === 'password';
     pwd.type = isPwd ? 'text' : 'password';
-    toggle.textContent = isPwd ? 'Göm' : 'Visa';
+    toggle.textContent = isPwd ? 'Hide' : 'Show';
     toggle.setAttribute('aria-pressed', String(isPwd));
 });
 
@@ -35,7 +35,7 @@ loginButton.addEventListener('click', async (e) => {
 
         const data = await response.json();
         console.log(data)
-        showMessage("Välkommen " + email.value, false)
+        showMessage("Welcome " + email.value, false)
 
         const token = data.access_token;
         localStorage.setItem("jwt", token);
