@@ -4,7 +4,7 @@ const simulations = document.getElementById("simulations");
 
 async function getSimsForUser() {
     try {
-        const response = await fetch(url + "user", {
+        const response = await fetch(url, {
             method: "GET",
             headers: {
                 "Content-Type": "application/json",
@@ -25,7 +25,7 @@ async function getSimsForUser() {
         data.forEach(sim => {
             console.log(sim);
             simulations.innerHTML += `
-            <div class="row">
+            <div class="row" sim_id=${sim.id}>
                 <h2>${sim.name}</h2>
                 <p>Case: ${sim.case_id}</p>
             </div>`
@@ -37,3 +37,9 @@ async function getSimsForUser() {
 }
 
 getSimsForUser()
+
+document.getElementById("simulations").addEventListener("click", (elm) => {
+        localStorage.setItem("sim-id", elm.target.parentElement.attributes.sim_id.value)
+        window.location.href = "../dashboard"
+})
+

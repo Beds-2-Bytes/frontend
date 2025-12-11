@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Patient-icon: Visa förhandsinfo om patienten -->
+
+    <div class="dashboard">
+        <div class="gauge" id="pulse">
+            <div class="gauge-fill"></div>
+            <div class="gauge-cover">
+                <br>
+                <input type="number" id="pulse-text" readonly>
+                <p>HR</p>
+            </div>
+        </div>
+
+        <div class="gauge" id="oxygen">
+            <div class="gauge-fill"></div>
+            <div class="gauge-cover">
+                <br>
+                <input type="number" id="oxygen-text" readonly>
+                <p>SpO2</p>
+                <!-- SpO2-->
+            </div>
+        </div>
+
+        <div class="gauge" id="bloodpressure">
+            <div class="gauge-fill"></div>
+            <div class="gauge-cover">
+                <br>
+                <input type="number" id="bloodpressure-text" readonly>
+                <p>Blodtryck</p>
+            </div>
+        </div>
+
+        <div class="gauge" id="temperature">
+            <div class="gauge-fill"></div>
+            <div class="gauge-cover">
+                <br>
+                <input type="number" step="0.1" id="temperature-text" readonly>
+                <p>TEMP</p>
+            </div>
+        </div>
+
+        <div class="gauge" id="breathing">
+            <div class="gauge-fill"></div>
+            <div class="gauge-cover">
+                <br>
+                <input type="number" id="breathing-text" readonly>
+                <p>Andningsfrekvens</p>
+            </div>
+        </div>
+        
+        <!-- Tillägg blodsocker -->
+
+    </div>
+
+    <div class="patient-info">
+        <details>
+            <summary>Patient Journal</summary>
+            <textarea name="patient-journal" id="journal">
+                
+            </textarea>
+        </details>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="websocket.js"></script>
+
+</body>
+
+</html>

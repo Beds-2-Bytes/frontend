@@ -16,11 +16,15 @@ toggle.addEventListener('click', () => {
 
 loginButton.addEventListener('click', async (e) => {
     try {
-        const response = await fetch(url + "login?email=" + email.value + "&password=" + pwd.value, {
+        const response = await fetch(url + "login", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
-            }
+            },
+            body: JSON.stringify({
+                "email": email.value,
+                "password": pwd.value
+            })
         });
 
         if (!response.ok) {
@@ -39,7 +43,7 @@ loginButton.addEventListener('click', async (e) => {
 
         const token = data.access_token;
         localStorage.setItem("jwt", token);
-        window.location.href = "../dashboard"
+        window.location.href = "../simulations"
 
     } catch (error) {
         console.error("Login failed:", error.message);

@@ -4,76 +4,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student</title>
+    <title>Medical Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- Patient-icon: Visa förhandsinfo om patienten -->
-
     <div class="dashboard">
-        <div class="gauge" id="pulse">
-            <div class="gauge-fill"></div>
-            <div class="gauge-cover">
-                <br>
-                <input type="number" id="pulse-text" readonly>
-                <p>Puls</p>
+
+        <div class="dash-top">
+
+            <div class="journal">
+                <img id="call_icon" src="call_icon.png" alt="Icon for teams call">
+                <img id="picture_icon" src="picture_icon.png" alt="Icon for picture gallery">
+                <img id="user_icon" src="user_icon.png" alt="Icon for patient">
+                <h2>Journal</h2>
+                <textarea name="patient-journal" id="journal"></textarea>
             </div>
+
+            <div class="panel ekg">
+                <h3>EKG</h3>
+                <span>96</span>
+                <input type="number" class="ekg" id="ekg-value">
+            </div>
+
+            <div class="panel st">
+                <h3>ST</h3>
+                <span>94</span>
+                <input type="number" class="st" id="st-value">
+            </div>
+
+            <div class="panel spo2">
+                <h3>SpO₂</h3>
+                <span>94</span>
+                <input type="number" class="spo2" id="spo2-value">
+            </div>
+
         </div>
 
-        <div class="gauge" id="bloodpressure">
-            <div class="gauge-fill"></div>
-            <div class="gauge-cover">
-                <br>
-                <input type="number" id="bloodpressure-text" readonly>
-                <p>Blodtryck</p>
+        <div class="dash-bottom">
+
+            <div class="panel nibp">
+                <h3>NIBP</h3>
+                <span>124</span>
+                <input type="number" class="nibp" id="nibp-value">
             </div>
+
+            <div class="panel glucose">
+                <h3>fP-Gluk</h3>
+                <span>37</span>
+                <input type="number" class="glucose" id="glucose-value">
+            </div>
+
+            <div class="panel temp">
+                <h3>Temp</h3>
+                <span>37.5</span>
+                <input type="number" step="0.1" class="temp" id="temp-value">
+            </div>
+
         </div>
 
-        <div class="gauge" id="oxygen">
-            <div class="gauge-fill"></div>
-            <div class="gauge-cover">
-                <br>
-                <input type="number" id="oxygen-text" readonly>
-                <p>Syremättnad</p>
-                <!-- SpO2-->
-            </div>
-        </div>
-
-        <div class="gauge" id="temperature">
-            <div class="gauge-fill"></div>
-            <div class="gauge-cover">
-                <br>
-                <input type="number" step="0.1" id="temperature-text" readonly>
-                <p>Temperatur</p>
-            </div>
-        </div>
-
-        <div class="gauge" id="breathing">
-            <div class="gauge-fill"></div>
-            <div class="gauge-cover">
-                <br>
-                <input type="number" id="breathing-text" readonly>
-                <p>Andningsfrekvens</p>
-            </div>
-        </div>
-        
-        <!-- Tillägg blodsocker -->
-
-    </div>
-
-    <div class="patient-info">
-        <details>
-            <summary>Patient Journal</summary>
-            <textarea name="patient-journal" id="journal">
-                
-            </textarea>
-        </details>
     </div>
 
     <script src="main.js"></script>
-    <script src="websocket.js"></script>
 
 </body>
 
