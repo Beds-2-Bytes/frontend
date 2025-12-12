@@ -42,7 +42,9 @@ loginButton.addEventListener('click', async (e) => {
         showMessage("Welcome " + email.value, false)
 
         const token = data.access_token;
+        const role = data.user.role;
         localStorage.setItem("jwt", token);
+        localStorage.setItem("role", role);
         window.location.href = "../simulations"
 
     } catch (error) {
