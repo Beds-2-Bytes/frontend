@@ -87,11 +87,7 @@ document.getElementById("call_icon").addEventListener("click", () => {
 
 // Image button function
 document.getElementById("picture_icon").addEventListener("click", () => {
-  document.querySelector(".popup").style.display = "block";
-  document.querySelector(".dashboard").style.opacity = "0.5"
-  document.querySelector(".dashboard").style.filter = "blur(5px)"
-
-  document.getElementById("popup-title").innerHTML = "Image Gallery"
+  openImagePopup()
 })
 
 // Profile button function
@@ -120,9 +116,10 @@ function closePopup() {
 function openUserPopup() {
   document.querySelector(".popup").style.display = "block";
   document.querySelector(".dashboard").style.opacity = "0.5"
-  document.querySelector(".dashboard").style.filter = "blur(5px)"
+  document.querySelector(".dashboard").style.filter = "blur(4px)"
 
-  document.getElementById("popup-title").innerHTML = "Patient information"
+  document.getElementById("popup-title").innerHTML = "Patient Information"
+  document.getElementById("popup-content").innerHTML = ""
   document.getElementById("popup-content").innerHTML = `
   <div id="popup-content-user">
                 <div id="patient-text-area">
@@ -140,6 +137,104 @@ function openUserPopup() {
                 </div>
             </div>`
 }
+
+async function openImagePopup() {
+  data = await getImages()
+
+  document.querySelector(".popup").style.display = "block";
+  document.querySelector(".dashboard").style.opacity = "0.5"
+  document.querySelector(".dashboard").style.filter = "blur(4px)"
+
+  document.getElementById("popup-title").innerHTML = "Image Gallery"
+  document.getElementById("popup-content").innerHTML = ""
+  if (role == "teacher") {
+    document.getElementById("popup-content").innerHTML = `
+    <div id="image-upload">
+                <label for="upload">Upload an image: </label>
+                <input type="file" id="upload" accept="image/*">
+                <button id="upload-image" type="button">Upload</button>
+            </div>`
+  }
+  document.getElementById("popup-content").innerHTML += `
+            <div id="image-gallery">
+                <img class="arrow" id="backward-arrow" src="arrow_icon.png" alt="">
+                <img id="displayed-image" src="${data.images[0]._url}" alt="">
+                <img class="arrow" id="forward-arrow" src="arrow_icon.png" alt="">
+            </div>`
+}
+
+async function getImages() {
+  try {
+    const response = await fetch(url + "rooms/" + sim_id + "/images", {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + jwt
+      }
+    });
+
+    if (!response.ok) {
+      if (response.status === 404) {
+        throw new Error("Images not found.");
+      } else {
+        throw new Error("Something went wrong.");
+      }
+    }
+
+    const data = await response.json();
+
+    return data
+
+  } catch (error) {
+    console.error("Getting images failed:", error.message);
+  }
+}
+
+async function uploadImage() {
+    const image = document.getElementById("upload").files[0];
+    const formData = new FormData();
+    formData.append("file", image);
+
+  try {
+    const response = await fetch(url + "rooms/" + sim_id + "/images", {
+      method: "POST",
+      headers: {
+        "Authorization": "Bearer " + jwt
+      },
+      body: formData
+    });
+
+    if (!response.ok) {
+      if (response.status === 404) {
+        throw new Error("Image not found.");
+      } else {
+        throw new Error("Something went wrong.");
+      }
+    }
+
+    const data = await response.json();
+
+    console.log(data)
+
+  } catch (error) {
+    console.error("Posting image failed:", error.message);
+  }
+}
+
+// Eventlistener for image gallery buttons
+document.addEventListener("click", (elm) => {
+  if (elm.target.id == "backward-arrow") {
+    console.log("backwards")
+  }
+  if (elm.target.id == "forward-arrow") {
+    console.log("forwards")
+  }
+  if (elm.target.id == "upload-image") {
+    console.log("upload")
+    uploadImage()
+  }
+})
+
 
 function setGaugeValue(id, value) {
   const gauge = document.getElementById(id);

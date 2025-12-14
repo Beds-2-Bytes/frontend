@@ -1,24 +1,26 @@
 body {
-    background-color:#949494
+    background-color:#949494;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
 .popup {
     display: none;
     position: absolute;
     top: 5%;
-    left: 10%;
+    left: 20%;
     border-radius: 10px;
-    background: black;
+    background: #121212;
     z-index: 9;
     color: white;
-    height: 90vh;
-    width: 80vw;
+    height: 70vh;
+    width: 60vw;
 }
 
 #popup-top > h2 {
     margin-top: 10px;
     margin-left: 10px;
     font-size: 2rem;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
 #popup-top > img {
@@ -53,7 +55,12 @@ body {
 }
 
 #patient-text {
-    width: 45vw;
+    width: 35vw;
+    font-size: 18px;
+    font-family: 'Courier New', Courier, monospace;
+    background: #1E1E1E;
+    padding: 10px;
+    border-radius: 5px;
 }
 
 #patient-info {
@@ -62,6 +69,7 @@ body {
     align-items: left;
     justify-content: center;
     grid-template-rows: max-content;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
 #patient-info > img {
@@ -70,7 +78,45 @@ body {
 }
 
 #patient-info > h3 {
-    height: 25px;
+    margin-top: 10px;
+    margin-bottom: 0px;
+    font-size: 25px;
+}
+
+#patient-info > p {
+    margin-top: 0px;
+    font-size: 18px;
+}
+
+#image-upload {
+    display: grid;
+    justify-content: center;
+    text-align: left;
+}
+
+#image-gallery {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 58vh;
+}
+
+#displayed-image {
+    width: auto;
+    height: 50vh;
+}
+
+.arrow {
+    height: 50px;
+    margin: 20px;
+}
+
+.arrow:hover {
+    cursor: pointer;
+}
+
+#backward-arrow {
+    rotate: 180deg;
 }
 
 .dashboard {
@@ -187,6 +233,14 @@ body {
 
 h2 {
     margin-top: 0px;
+}
+
+#call_icon, #picture_icon, #user_icon, #popup-exit-icon {
+    opacity: 50%;
+}
+
+#call_icon:hover, #picture_icon:hover, #user_icon:hover, #popup-exit-icon:hover {
+    opacity: 100%;
 }
 
 .ekg { background: #000; color: #00ff00; }
