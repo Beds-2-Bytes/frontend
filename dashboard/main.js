@@ -2,26 +2,14 @@ const url = "https://backend-git-2-beds2bytes-backend.2.rahtiapp.fi/";
 const jwt = localStorage.getItem("jwt");
 const sim_id = localStorage.getItem("sim-id");
 const role = localStorage.getItem("role");
+let caseData = {};
+let images = [];
+let imageIndex = 0;
+const isTeacher = role === "teacher";
 
-if (role == "teacher") {
-  input_fields = document.querySelectorAll("input");
-  span_fields = document.querySelectorAll("span");
-  input_fields.forEach(elm => {
-    elm.style.display = "block"
-  });
-  span_fields.forEach(elm => {
-    elm.style.display = "none"
-  });
-} else {
-  input_fields = document.querySelectorAll("input");
-  span_fields = document.querySelectorAll("span");
-  input_fields.forEach(elm => {
-    elm.style.display = "none"
-  });
-  span_fields.forEach(elm => {
-    elm.style.display = "block"
-  });
-}
+document.querySelectorAll(".gauge").forEach(input => {
+  input.readOnly = !isTeacher;
+});
 
 async function getCase(case_id) {
   try {
@@ -42,8 +30,9 @@ async function getCase(case_id) {
     }
 
     const data = await response.json();
+    caseData = data;
 
-    console.log(data)
+    //console.log(data)
 
   } catch (error) {
     console.error("Getting case info failed:", error.message);
@@ -70,7 +59,7 @@ async function getSimulation() {
 
     const data = await response.json();
 
-    console.log(data)
+    //console.log(data)
     getCase(data.case_id)
 
   } catch (error) {
@@ -78,7 +67,7 @@ async function getSimulation() {
   }
 }
 
-//getSimulation()
+getSimulation()
 
 // Call button function
 document.getElementById("call_icon").addEventListener("click", () => {
@@ -97,7 +86,7 @@ document.getElementById("user_icon").addEventListener("click", () => {
 
 // Close popup
 window.onkeydown = function (e) {
-  if (e.keyCode == "27" && document.querySelector(".popup").style.display == "block") {
+  if (e.key == "Escape" && document.querySelector(".popup").style.display == "block") {
     closePopup()
   }
 }
@@ -123,23 +112,22 @@ function openUserPopup() {
   document.getElementById("popup-content").innerHTML = `
   <div id="popup-content-user">
                 <div id="patient-text-area">
-                    <p id="patient-text">Potilas on tullut päivystykseen pitkittyneen kuumeilun vuoksi. Nyt viime
-                        päivinä on kehittynyt myös hengenahdistusta, yskä vaivannut myös. Potilas makaa paareilla, HT
-                        koholla, väsynyt. Kokee hengittämisen raskaaksi, pientä pistosta oikealla rinnalla. A: Auki B:
-                        HF 30/min, Sp02 90% huone ilmalla, HÄ rohisee oikealla C: RR 154/72, p. 118 sr, iho lämmin ja
-                        kuiva D: GCS 15, puhuu lauseita E: t.oto 39,1, VS 6,8</p>
+                    <p id="patient-text">${caseData.start_point}</p>
                 </div>
                 <div id="patient-info">
                     <img src="user_icon.png" alt="Image of patient">
-                    <h3 id="patient-name">Marianne Laine</h3>
-                    <p id="patient-id">140272-121T</p>
-                    <p id="patient-problem">Breathing problems, fever</p>
+                    <h3 id="patient-name">${caseData.patient_name}</h3>
+                    <p id="patient-id">${caseData.patient_id}</p>
+                    <p id="patient-problem">${caseData.base_problem}</p>
                 </div>
             </div>`
 }
 
 async function openImagePopup() {
   data = await getImages()
+
+  images = data.images;
+  imageIndex = 0;
 
   document.querySelector(".popup").style.display = "block";
   document.querySelector(".dashboard").style.opacity = "0.5"
@@ -214,23 +202,37 @@ async function uploadImage() {
 
     const data = await response.json();
 
-    console.log(data)
+    //console.log(data)
 
   } catch (error) {
     console.error("Posting image failed:", error.message);
   }
 }
 
+function updateDisplayedImage() {
+  const img = document.getElementById("displayed-image");
+  img.src = images[imageIndex]._url;
+}
+
 // Eventlistener for image gallery buttons
 document.addEventListener("click", (elm) => {
-  if (elm.target.id == "backward-arrow") {
-    console.log("backwards")
+  if (elm.target.id === "backward-arrow") {
+    if (imageIndex > 0) {
+      imageIndex--;
+    } else {
+      imageIndex = images.length - 1; 
+    }
+    updateDisplayedImage();
   }
-  if (elm.target.id == "forward-arrow") {
-    console.log("forwards")
+  if (elm.target.id === "forward-arrow") {
+    if (imageIndex < images.length - 1) {
+      imageIndex++;
+    } else {
+      imageIndex = 0; 
+    }
+    updateDisplayedImage();
   }
   if (elm.target.id == "upload-image") {
-    console.log("upload")
     uploadImage()
   }
 })

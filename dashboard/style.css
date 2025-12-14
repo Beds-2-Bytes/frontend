@@ -216,12 +216,6 @@ body {
     font-family: 'Courier New', Courier, monospace;
 }
 
-.panel span {
-    font-size: 6rem;
-    font-weight: bold;
-    font-family:Verdana, Geneva, Tahoma, sans-serif
-}
-
 .panel input {
     width: 60%;
     text-align: center;
@@ -229,6 +223,14 @@ body {
     font-size: 6rem;
     font-weight: bold;
     font-family:Verdana, Geneva, Tahoma, sans-serif
+}
+
+.panel input[readonly] {
+  border: none;
+  background: transparent;
+  pointer-events: none;
+  font-size: 6rem;
+  text-align: center;
 }
 
 h2 {

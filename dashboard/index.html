@@ -24,20 +24,17 @@
 
             <div class="panel ekg">
                 <h3>EKG</h3>
-                <span>96</span>
-                <input type="number" class="ekg" id="ekg-value">
+                <input type="number" class="gauge ekg" id="ekg-value" readonly>
             </div>
 
             <div class="panel st">
                 <h3>ST</h3>
-                <span>94</span>
-                <input type="number" class="st" id="st-value">
+                <input type="number" class="gauge st" id="st-value" readonly>
             </div>
 
             <div class="panel spo2">
                 <h3>SpO₂</h3>
-                <span>94</span>
-                <input type="number" class="spo2" id="spo2-value">
+                <input type="number" class="gauge spo2" id="spo2-value" readonly>
             </div>
 
         </div>
@@ -46,20 +43,17 @@
 
             <div class="panel nibp">
                 <h3>NIBP</h3>
-                <span>124</span>
-                <input type="number" class="nibp" id="nibp-value">
+                <input type="number" class="gauge nibp" id="nibp-value" readonly>
             </div>
 
             <div class="panel glucose">
                 <h3>fP-Gluk</h3>
-                <span>37</span>
-                <input type="number" class="glucose" id="glucose-value">
+                <input type="number" class="gauge glucose" id="glucose-value" readonly>
             </div>
 
             <div class="panel temp">
                 <h3>Temp</h3>
-                <span>37.5</span>
-                <input type="number" step="0.1" class="temp" id="temp-value">
+                <input type="number" step="0.1" class="gauge temp" id="temp-value" readonly>
             </div>
 
         </div>
@@ -76,6 +70,7 @@
     </div>
 
     <script src="main.js"></script>
+    <script src="websocket.js"></script>
 
 </body>
 
