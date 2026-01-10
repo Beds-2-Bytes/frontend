@@ -89,6 +89,9 @@ window.onkeydown = function (e) {
   if (e.key == "Escape" && document.querySelector(".popup").style.display == "block") {
     closePopup()
   }
+  if (e.key == "Escape" && document.getElementById("image-overlay-div").style.display == "flex") {
+    document.getElementById("image-overlay-div").style.display = "none"
+  }
 }
 document.getElementById("popup-exit-icon").addEventListener("click", () => {
   closePopup()
@@ -113,6 +116,7 @@ function openUserPopup() {
   <div id="popup-content-user">
                 <div id="patient-text-area">
                     <p id="patient-text">${caseData.start_point}</p>
+                    <p id="ai-notice-text">This summary is made by AI, it can make mistakes.</p>
                 </div>
                 <div id="patient-info">
                     <img src="user_icon.png" alt="Image of patient">
@@ -214,7 +218,12 @@ function updateDisplayedImage() {
   img.src = images[imageIndex]._url;
 }
 
-// Eventlistener for image gallery buttons
+function showImage(img) {
+  document.getElementById("image-overlay-div").style.display = "flex"
+  document.getElementById("image-overlay").src = img
+}
+
+// Eventlistener for image gallery
 document.addEventListener("click", (elm) => {
   if (elm.target.id === "backward-arrow") {
     if (imageIndex > 0) {
@@ -235,6 +244,27 @@ document.addEventListener("click", (elm) => {
   if (elm.target.id == "upload-image") {
     uploadImage()
   }
+  if (elm.target.id == "displayed-image") {
+    console.log(elm.target.src)
+    showImage(elm.target.src)
+  }
+})
+
+// Change EKG
+document.getElementById("hr-value").addEventListener("change", (elm) => {
+  if (elm.target.value > 100) {
+    if (!document.getElementById("ekg-gif").src.includes("ecg_tachycardia.gif")) {
+      document.getElementById("ekg-gif").src = "./ecg_tachycardia.gif"
+    }
+  } else if (elm.target.value < 50) {
+    if (!document.getElementById("ekg-gif").src.includes("ecg_bradycardia.gif")) {
+    document.getElementById("ekg-gif").src = "./ecg_bradycardia.gif"
+    }
+  } else {
+    if (!document.getElementById("ekg-gif").src.includes("ecg_normal.gif")) {
+    document.getElementById("ekg-gif").src = "./ecg_normal.gif"
+    }
+  }
 })
 
 
@@ -249,11 +279,11 @@ function setJournal(id, text) {
 }
 
 // Set Value
-setGaugeValue('ekg-value', 96)
-setGaugeValue('st-value', 94);
+setGaugeValue('hr-value', 94);
 setGaugeValue('spo2-value', 94);
-setGaugeValue('nibp-value', 124);
-setGaugeValue('glucose-value', 37);
+setGaugeValue('nibp-value-low', 124);
+setGaugeValue('nibp-value-high', 144);
+setGaugeValue('glucose-value', 36.3);
 setGaugeValue('temp-value', 37.5);
 
 // Set Journal
