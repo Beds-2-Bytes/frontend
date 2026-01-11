@@ -1,11 +1,22 @@
 const url = "https://backend-git-2-beds2bytes-backend.2.rahtiapp.fi/";
 const jwt = localStorage.getItem("jwt");
+const decoded = decodeJwt(jwt);
 const sim_id = localStorage.getItem("sim-id");
-const role = localStorage.getItem("role");
+const role = decoded.role;
 let caseData = {};
 let images = [];
 let imageIndex = 0;
 const isTeacher = role === "teacher";
+
+function decodeJwt(jwt) {
+    const base64Url = jwt.split('.')[1];
+    const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+    const jsonPayload = decodeURIComponent(window.atob(base64).split('').map(c => {
+        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+    }).join(''));
+
+    return JSON.parse(jsonPayload);
+}
 
 document.querySelectorAll(".gauge").forEach(input => {
   input.readOnly = !isTeacher;
@@ -145,6 +156,7 @@ async function openImagePopup() {
                 <label for="upload">Upload an image: </label>
                 <input type="file" id="upload" accept="image/*">
                 <button id="upload-image" type="button">Upload</button>
+                <p id="upload-response"></p>
             </div>`
   }
   document.getElementById("popup-content").innerHTML += `
@@ -202,11 +214,13 @@ async function uploadImage() {
       } else {
         throw new Error("Something went wrong.");
       }
+    } else {
+      document.getElementById("upload-response").innerText = "Image uploaded succesfully!"
     }
 
     const data = await response.json();
 
-    //console.log(data)
+    console.log(data)
 
   } catch (error) {
     console.error("Posting image failed:", error.message);

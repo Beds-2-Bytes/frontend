@@ -1,10 +1,34 @@
-const url = "https://backend-git-2-beds2bytes-backend.2.rahtiapp.fi/simulations/";
+const url = "https://backend-git-2-beds2bytes-backend.2.rahtiapp.fi/";
 const jwt = localStorage.getItem("jwt");
+const decoded = decodeJwt(jwt);
 const simulations = document.getElementById("simulations");
+const simulationTitle = document.getElementById("simulations-title");
+const simulationsTop = document.getElementById("simulations-top");
+const createSimulationBtn = document.getElementById("create-simulation");
+const createCaseBtn = document.getElementById("create-case");
+const newCase = document.getElementById("new-case");
+const newSimulation = document.getElementById("new-simulation");
+const submitCaseBtn = document.getElementById("create-new-case");
+const submitSimulationBtn = document.getElementById("create-new-simulation")
+const cancelCaseCreation = document.getElementById("cancel-new-case");
+const cancelSimulationCreation = document.getElementById("cancel-new-simulation");
+const cancelSimulationChoosing = document.getElementById("cancel-simulations");
+
+let case_id = null
+
+function decodeJwt(jwt) {
+    const base64Url = jwt.split('.')[1];
+    const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+    const jsonPayload = decodeURIComponent(window.atob(base64).split('').map(c => {
+        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+    }).join(''));
+
+    return JSON.parse(jsonPayload);
+}
 
 async function getSimsForUser() {
     try {
-        const response = await fetch(url, {
+        const response = await fetch(url + "simulations/", {
             method: "GET",
             headers: {
                 "Content-Type": "application/json",
@@ -14,7 +38,7 @@ async function getSimsForUser() {
 
         if (!response.ok) {
             if (response.status === 404) {
-                throw new Error("User not found.");
+                throw new Error("No simulations found.");
             } else {
                 throw new Error("Something went wrong.");
             }
@@ -26,20 +50,233 @@ async function getSimsForUser() {
             console.log(sim);
             simulations.innerHTML += `
             <div class="row" sim_id=${sim.id}>
-                <h2>${sim.name}</h2>
+                <h2 class="row-title">${sim.name}</h2>
                 <p>Case: ${sim.case_id}</p>
             </div>`
         });
 
     } catch (error) {
-        console.error("Login failed:", error.message);
+        console.error("Getting simulations failed:", error.message);
+    }
+}
+
+function viewCreateCases() {
+    simulationTitle.innerText = "Create a new case"
+    createSimulationBtn.style.display = "none"
+    simulations.innerHTML = ""
+    newCase.style.display = "block"
+    createCaseBtn.style.display = "none"
+    cancelSimulationChoosing.style.display = "none"
+}
+
+async function viewCreateSimulations() {
+    simulationTitle.innerText = "Create a new simulation"
+    createSimulationBtn.style.display = "none"
+    newCase.style.display = "none"
+    newSimulation.style.display = "none"
+    simulations.innerHTML = ""
+    createCaseBtn.style.display = "block"
+    cancelSimulationChoosing.style.display = "block"
+
+    try {
+        const response = await fetch(url + "cases/", {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + jwt
+            }
+        });
+
+        if (!response.ok) {
+            if (response.status === 404) {
+                throw new Error("No cases found.");
+            } else {
+                throw new Error("Something went wrong.");
+            }
+        }
+
+        const data = await response.json();
+
+        data.forEach(c => {
+            console.log(c[0]);
+            simulations.innerHTML += `
+            <div class="sim" case_id=${c[0].id}>
+                <h2 case_id=${c[0].id} class="row-title">${c[0].case_name}</h2>
+                <p case_id=${c[0].id}>Patient: ${c[0].patient_name}</p>
+            </div>`
+        });
+    } catch (error) {
+        console.error("Getting cases failed:", error.message);
+    }
+}
+
+async function viewnewSimulation(case_id) {
+    createCaseBtn.style.display = "none"
+    cancelSimulationChoosing.style.display = "none"
+    simulations.innerHTML = ""
+    newSimulation.style.display = "block"
+
+    try {
+        const response = await fetch(url + "cases/" + case_id, {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + jwt
+            }
+        });
+
+        if (!response.ok) {
+            if (response.status === 404) {
+                throw new Error("No cases found.");
+            } else {
+                throw new Error("Something went wrong.");
+            }
+        }
+
+        const data = await response.json();
+
+        document.getElementById("case-information").innerHTML += `
+        <p>${data.case_name}</p>
+        <p>${data.patient_name} (${data.patient_id})</p>
+        `
+
+    } catch (error) {
+        console.error("Getting the case failed:", error.message);
+    }
+}
+
+async function createCase() {
+
+    const body = {
+        "user_id": decoded.sub,
+        "case_name": document.getElementById("case-name").value,
+        "patient_name": document.getElementById("patient-name").value,
+        "patient_id": document.getElementById("patient-id").value,
+        "base_problem": document.getElementById("patient-problem").value,
+        "start_point": document.getElementById("starting-point").value,
+        "base_values": {
+            "bt": document.getElementById("bt").value,
+            "hr": document.getElementById("hr").value,
+            "gluc": document.getElementById("gluc").value,
+            "spo2": document.getElementById("spo2").value,
+            "nibp-low": document.getElementById("nibp-low").value,
+            "nibp-high": document.getElementById("nibp-high").value
+        },
+        "learning_goals": document.getElementById("learning-goal").value
+    }
+
+    try {
+        const response = await fetch(url + "cases/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + jwt
+            },
+            body: JSON.stringify(body)
+        });
+
+        if (!response.ok) {
+            if (response.status === 404) {
+                throw new Error("Data not found.");
+            } else {
+                throw new Error("Something went wrong.");
+            }
+        } else {
+            
+        }
+
+        const data = await response.json();
+
+        console.log(data)
+    }
+    catch (error) {
+
+    }
+}
+
+async function createSimulation() {
+
+    const body = {
+        "case_id": case_id,
+        "name": document.getElementById("sim-name").value,
+        "passphrase": document.getElementById("sim-passphrase").value,
+        "nurse_notes": "",
+        "ergo_notes": "",
+        "phys_notes": "",
+        "state": true
+    }
+
+    console.log(body)
+    
+    try {
+        const response = await fetch(url + "simulations/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + jwt
+            },
+            body: JSON.stringify(body)
+        });
+
+        if (!response.ok) {
+            if (response.status === 404) {
+                throw new Error("Data not found.");
+            } else {
+                throw new Error("Something went wrong.");
+            }
+        } else {
+            
+        }
+
+        const data = await response.json();
+
+        console.log(data)
+    }
+    catch (error) {
+
     }
 }
 
 getSimsForUser()
 
-document.getElementById("simulations").addEventListener("click", (elm) => {
+simulations.addEventListener("click", (elm) => {
+    if (elm.target.parentElement.className == "row") {
         localStorage.setItem("sim-id", elm.target.parentElement.attributes.sim_id.value)
         window.location.href = "../dashboard"
+    }
+    if (elm.target.parentElement.className == "sim") {
+        viewnewSimulation(elm.target.attributes.case_id.value)
+        case_id = elm.target.attributes.case_id.value
+    }
+})
+
+createSimulationBtn.addEventListener("click", (elm) => {
+    viewCreateSimulations();
+})
+
+createCaseBtn.addEventListener("click", () => {
+    viewCreateCases();
+})
+
+submitCaseBtn.addEventListener("click", (elm) => {
+    createCase()
+    viewCreateSimulations()
+})
+
+cancelCaseCreation.addEventListener("click", () => {
+    viewCreateSimulations()
+})
+
+submitSimulationBtn.addEventListener("click", () => {
+    createSimulation()
+})
+
+cancelSimulationChoosing.addEventListener("click", () => {
+    location.reload()
+    
+})
+
+cancelSimulationCreation.addEventListener("click", () => {
+    viewCreateSimulations()
 })
 

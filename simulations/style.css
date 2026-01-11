@@ -12,20 +12,22 @@ body {
     padding: 24px;
     border-radius: 12px;
     box-shadow: 0 6px 18px rgba(20, 30, 50, 0.08);
-    width: 320px
+    width: 40vw
 }
 
-h1 {
+#simulations-title {
+    flex: 1;
     font-size: 24px;
 }
 
-h2 {
+.row-title {
     font-size: 18px;
     margin-top: 0;
     margin-bottom: 0;
     margin-left: 0;
     padding-top: 5px;
     padding-left: 5px;
+    padding-bottom: 8px;
 }
 
 p {
@@ -49,7 +51,6 @@ label {
 }
 
 button {
-    flex: 1;
     padding: 10px;
     border-radius: 8px;
     border: 0;
@@ -59,18 +60,13 @@ button {
 
 button.primary {
     background: #2563eb;
-    color: #fff
-}
-
-button.ghost {
-    background: transparent;
-    border: 1px solid #d8dbe3
+    color: #fff;
+    margin-top: 20px;
 }
 
 .row {
     display: grid;
     align-items: center;
-    gap: 8px;
     border: 1px solid black;
     border-radius: 8px;
     margin-bottom: 5px;
@@ -79,4 +75,77 @@ button.ghost {
 .row:hover {
     background-color: #d8dbe3;
     cursor: pointer;
+}
+
+.sim {
+    display: grid;
+    align-items: center;
+    border: 1px solid black;
+    border-radius: 8px;
+    margin-bottom: 5px;
+}
+
+.sim:hover {
+    background-color: #d8dbe3;
+    cursor: pointer;
+}
+
+#new-case {
+    display: none;
+}
+
+#new-simulation {
+    display: none;
+}
+
+#simulations-top {
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 10px;
+}
+
+#create-case {
+    margin: 10px;
+    display: none;
+}
+
+#create-simulation {
+    margin: 10px;
+}
+
+#cancel-simulations {
+    margin: 10px;
+    display: none;
+}
+
+#base-values {
+    display: flex;
+    flex-wrap: wrap;
+    text-align: center;
+    justify-content: space-evenly;
+    gap: 10px;
+}
+
+textarea {
+    width: 100%;
+    height: 180px;
+    padding: 10px 12px;
+    border: 1px solid #d8dbe3;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+    resize: none;
+}
+
+input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d8dbe3;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+input[type=number] {
+    width: 70px;
 }
