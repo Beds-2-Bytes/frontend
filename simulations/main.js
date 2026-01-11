@@ -1,6 +1,8 @@
 const url = "https://backend-git-2-beds2bytes-backend.2.rahtiapp.fi/";
 const jwt = localStorage.getItem("jwt");
 const decoded = decodeJwt(jwt);
+const role = decoded.role;
+const isTeacher = role === "teacher";
 const simulations = document.getElementById("simulations");
 const simulationTitle = document.getElementById("simulations-title");
 const simulationsTop = document.getElementById("simulations-top");
@@ -24,6 +26,10 @@ function decodeJwt(jwt) {
     }).join(''));
 
     return JSON.parse(jsonPayload);
+}
+
+if (!isTeacher) {
+    createSimulationBtn.style.display = "none";
 }
 
 async function getSimsForUser() {
@@ -251,32 +257,45 @@ simulations.addEventListener("click", (elm) => {
 })
 
 createSimulationBtn.addEventListener("click", (elm) => {
-    viewCreateSimulations();
+    if (isTeacher) {
+        viewCreateSimulations();
+    } 
 })
 
 createCaseBtn.addEventListener("click", () => {
-    viewCreateCases();
+    if (isTeacher) {
+        viewCreateCases();
+    }  
 })
 
 submitCaseBtn.addEventListener("click", (elm) => {
+    if (isTeacher) {
     createCase()
     viewCreateSimulations()
+    }
 })
 
 cancelCaseCreation.addEventListener("click", () => {
+    if (isTeacher) {
     viewCreateSimulations()
+    }
 })
 
 submitSimulationBtn.addEventListener("click", () => {
+    if (isTeacher) {
     createSimulation()
+    }
 })
 
 cancelSimulationChoosing.addEventListener("click", () => {
+    if (isTeacher) {
     location.reload()
-    
+    }
 })
 
 cancelSimulationCreation.addEventListener("click", () => {
+    if (isTeacher) {
     viewCreateSimulations()
+    }
 })
 

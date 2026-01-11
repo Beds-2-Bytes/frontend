@@ -1,6 +1,6 @@
 const token = localStorage.getItem("jwt");
 
-const socket = new WebSocket(`wss://backend-git-2-beds2bytes-backend.2.rahtiapp.fi/ws?token=${token}&room=1`);
+const socket = new WebSocket(`wss://backend-git-2-beds2bytes-backend.2.rahtiapp.fi/ws?token=${token}&room=${sim_id}`);
 
 socket.onopen = function(event) {
     console.log("Connected")
