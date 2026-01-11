@@ -304,15 +304,12 @@ function setJournal(id, text) {
   journal.textContent = text;
 }
 
-// Set Journal
-setJournal('journal', '')
-
 const journalSelect = document.getElementById("journal-dropdown");
 const journalArea = document.getElementById("journal");
 let currentRole = journalSelect.value;
 
 function loadJournal(role) {
-  journalArea.value = localStorage.getItem(role) || "";
+  journalArea.value = localStorage.getItem(role);
 }
 
 function saveJournal(role) {
