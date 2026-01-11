@@ -237,9 +237,10 @@ async function createSimulation() {
         const data = await response.json();
 
         console.log(data)
+        document.getElementById("server-response").innerText = "Successfully created simulation!"
     }
     catch (error) {
-
+        document.getElementById("server-response").innerText = "Something went wrong with creating the simulation!"
     }
 }
 
@@ -284,6 +285,9 @@ cancelCaseCreation.addEventListener("click", () => {
 submitSimulationBtn.addEventListener("click", () => {
     if (isTeacher) {
     createSimulation()
+    setTimeout(function() {
+        location.reload();
+    }, 1000);
     }
 })
 
