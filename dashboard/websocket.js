@@ -8,6 +8,7 @@ socket.onopen = function(event) {
 
 socket.onmessage = function(event) {
     const response = JSON.parse(event.data);
+    console.log(response);
     saveJournal(currentRole);
     currentRole = response.payload.role;
     loadJournal(currentRole);
@@ -27,7 +28,7 @@ gauges.forEach(gauge => {
     gauge.addEventListener("change", (elm) => {
         const msg = {
             "type": "update",
-            "payload": { "id": elm.target.id, "message": elm.target.value }
+            "payload": { "id": elm.target.id, "message": elm.target.value, "role": currentRole }
         }
         socket.send(JSON.stringify(msg));
     });
