@@ -43,7 +43,14 @@ async function getCase(case_id) {
     const data = await response.json();
     caseData = data;
 
-    //console.log(data)
+    setGaugeValue('hr-value', data.base_values.hr);
+    setGaugeValue('spo2-value', data.base_values.spo2);
+    setGaugeValue('nibp-value-low', data.base_values.nibp_low);
+    setGaugeValue('nibp-value-high', data.base_values.nibp_high);
+    setGaugeValue('glucose-value', data.base_values.gluc);
+    setGaugeValue('temp-value', data.base_values.bt);
+
+    
 
   } catch (error) {
     console.error("Getting case info failed:", error.message);
@@ -220,7 +227,7 @@ async function uploadImage() {
 
     const data = await response.json();
 
-    console.log(data)
+    //console.log(data)
 
   } catch (error) {
     console.error("Posting image failed:", error.message);
@@ -259,18 +266,23 @@ document.addEventListener("click", (elm) => {
     uploadImage()
   }
   if (elm.target.id == "displayed-image") {
-    console.log(elm.target.src)
+    //(elm.target.src)
     showImage(elm.target.src)
   }
 })
 
 // Change EKG
-document.getElementById("hr-value").addEventListener("change", (elm) => {
-  if (elm.target.value > 100) {
+gaugeHR = document.getElementById("hr-value")
+gaugeHR.addEventListener("change", (elm) => {
+  checkEKG();
+})
+
+function checkEKG() {
+  if (gaugeHR.value > 100) {
     if (!document.getElementById("ekg-gif").src.includes("ecg_tachycardia.gif")) {
       document.getElementById("ekg-gif").src = "./ecg_tachycardia.gif"
     }
-  } else if (elm.target.value < 50) {
+  } else if (gaugeHR.value < 50) {
     if (!document.getElementById("ekg-gif").src.includes("ecg_bradycardia.gif")) {
     document.getElementById("ekg-gif").src = "./ecg_bradycardia.gif"
     }
@@ -279,7 +291,7 @@ document.getElementById("hr-value").addEventListener("change", (elm) => {
     document.getElementById("ekg-gif").src = "./ecg_normal.gif"
     }
   }
-})
+}
 
 
 function setGaugeValue(id, value) {
@@ -292,17 +304,31 @@ function setJournal(id, text) {
   journal.textContent = text;
 }
 
-// Set Value
-setGaugeValue('hr-value', 94);
-setGaugeValue('spo2-value', 94);
-setGaugeValue('nibp-value-low', 124);
-setGaugeValue('nibp-value-high', 144);
-setGaugeValue('glucose-value', 36.3);
-setGaugeValue('temp-value', 37.5);
-
 // Set Journal
 setJournal('journal', '')
 
+const journalSelect = document.getElementById("journal-dropdown");
+const journalArea = document.getElementById("journal");
+let currentRole = journalSelect.value;
+
+function loadJournal(role) {
+  journalArea.value = localStorage.getItem(role) || "";
+}
+
+function saveJournal(role) {
+  localStorage.setItem(role, journalArea.value);
+}
+
+journalSelect.addEventListener("change", (elm) => {
+  saveJournal(currentRole);
+  currentRole = journalSelect.value;
+  loadJournal(currentRole);
+  changeRole(elm);
+});
+
+journalArea.addEventListener("input", () => {
+  saveJournal(currentRole);
+})
 
 
 

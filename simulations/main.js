@@ -159,8 +159,8 @@ async function createCase() {
             "hr": document.getElementById("hr").value,
             "gluc": document.getElementById("gluc").value,
             "spo2": document.getElementById("spo2").value,
-            "nibp-low": document.getElementById("nibp-low").value,
-            "nibp-high": document.getElementById("nibp-high").value
+            "nibp_low": document.getElementById("nibp-low").value,
+            "nibp_high": document.getElementById("nibp-high").value
         },
         "learning_goals": document.getElementById("learning-goal").value
     }

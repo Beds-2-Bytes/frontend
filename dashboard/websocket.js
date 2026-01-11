@@ -8,8 +8,13 @@ socket.onopen = function(event) {
 
 socket.onmessage = function(event) {
     const response = JSON.parse(event.data);
-    console.log(document.getElementById(response.payload.id))
+    saveJournal(currentRole);
+    currentRole = response.payload.role;
+    loadJournal(currentRole);
     document.getElementById(response.payload.id).value = response.payload.message;
+    if (response.payload.id == "hr-value") {
+        checkEKG()
+    }
 };
 
 socket.onclose = function(event) {
@@ -29,11 +34,18 @@ gauges.forEach(gauge => {
 });
 
 journal = document.getElementById("journal");
-journal.addEventListener("change", (elm) => {
+journal.addEventListener("input", (elm) => {
     const msg = {
             "type": "update",
-            "payload": { "id": elm.target.id, "message": elm.target.value }
+            "payload": { "id": elm.target.id, "message": elm.target.value, "role": currentRole }
         }
-    console.log(msg)
     socket.send(JSON.stringify(msg));
 });
+
+function changeRole(elm) {
+    const msg = {
+            "type": "update",
+            "payload": { "id": elm.target.id, "message": elm.target.value, "role": currentRole }
+        }
+    socket.send(JSON.stringify(msg));
+}
