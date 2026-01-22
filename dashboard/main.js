@@ -320,7 +320,6 @@ journalSelect.addEventListener("change", (elm) => {
   saveJournal(currentRole);
   currentRole = journalSelect.value;
   loadJournal(currentRole);
-  changeRole(elm);
 });
 
 journalArea.addEventListener("input", () => {
