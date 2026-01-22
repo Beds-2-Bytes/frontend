@@ -61,11 +61,20 @@ button {
 button.primary {
     background: #2563eb;
     color: #fff;
-    margin-top: 20px;
+    margin: 10px;
+}
+
+button.delete {
+    background: red;
+    color: #fff;
+    margin: 10px;
+    position: absolute;
+    right: 10px;
 }
 
 .row {
     display: grid;
+    position: relative;
     align-items: center;
     border: 1px solid black;
     border-radius: 8px;
@@ -77,8 +86,29 @@ button.primary {
     cursor: pointer;
 }
 
+.delete:hover{
+    background-color: rgb(165, 0, 0);
+    cursor: pointer;
+}
+
+.row:hover:has(.delete:hover) {
+    background-color: initial;
+}
+
+.alert {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 16px;
+    box-shadow: 0 4px 10px rgba(0,0,0,.2);
+  }
+  
+
 .sim {
     display: grid;
+    position: relative;
     align-items: center;
     border: 1px solid black;
     border-radius: 8px;
@@ -88,6 +118,10 @@ button.primary {
 .sim:hover {
     background-color: #d8dbe3;
     cursor: pointer;
+}
+
+.sim:hover:has(.delete:hover) {
+    background-color: initial;
 }
 
 #new-case {
