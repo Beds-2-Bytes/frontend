@@ -6,16 +6,17 @@ const role = decoded.role;
 let caseData = {};
 let images = [];
 let imageIndex = 0;
+let heartRate = 0;
 const isTeacher = role === "teacher";
 
 function decodeJwt(jwt) {
-    const base64Url = jwt.split('.')[1];
-    const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-    const jsonPayload = decodeURIComponent(window.atob(base64).split('').map(c => {
-        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
-    }).join(''));
+  const base64Url = jwt.split('.')[1];
+  const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+  const jsonPayload = decodeURIComponent(window.atob(base64).split('').map(c => {
+    return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+  }).join(''));
 
-    return JSON.parse(jsonPayload);
+  return JSON.parse(jsonPayload);
 }
 
 document.querySelectorAll(".gauge").forEach(input => {
@@ -49,8 +50,10 @@ async function getCase(case_id) {
     setGaugeValue('nibp-value-high', data.base_values.nibp_high);
     setGaugeValue('glucose-value', data.base_values.gluc);
     setGaugeValue('temp-value', data.base_values.bt);
+    heartRate = data.base_values.hr;
 
-    
+
+
 
   } catch (error) {
     console.error("Getting case info failed:", error.message);
@@ -202,9 +205,9 @@ async function getImages() {
 }
 
 async function uploadImage() {
-    const image = document.getElementById("upload").files[0];
-    const formData = new FormData();
-    formData.append("file", image);
+  const image = document.getElementById("upload").files[0];
+  const formData = new FormData();
+  formData.append("file", image);
 
   try {
     const response = await fetch(url + "rooms/" + sim_id + "/images", {
@@ -250,7 +253,7 @@ document.addEventListener("click", (elm) => {
     if (imageIndex > 0) {
       imageIndex--;
     } else {
-      imageIndex = images.length - 1; 
+      imageIndex = images.length - 1;
     }
     updateDisplayedImage();
   }
@@ -258,7 +261,7 @@ document.addEventListener("click", (elm) => {
     if (imageIndex < images.length - 1) {
       imageIndex++;
     } else {
-      imageIndex = 0; 
+      imageIndex = 0;
     }
     updateDisplayedImage();
   }
@@ -271,28 +274,18 @@ document.addEventListener("click", (elm) => {
   }
 })
 
-// Change EKG
-gaugeHR = document.getElementById("hr-value")
-gaugeHR.addEventListener("change", (elm) => {
-  checkEKG();
-})
+const setTimestampBtn = document.getElementById("timestamp-btn");
 
-function checkEKG() {
-  if (gaugeHR.value > 100) {
-    if (!document.getElementById("ekg-gif").src.includes("ecg_tachycardia.gif")) {
-      document.getElementById("ekg-gif").src = "./ecg_tachycardia.gif"
-    }
-  } else if (gaugeHR.value < 50) {
-    if (!document.getElementById("ekg-gif").src.includes("ecg_bradycardia.gif")) {
-    document.getElementById("ekg-gif").src = "./ecg_bradycardia.gif"
-    }
+setTimestampBtn.addEventListener("click", () => {
+  let date = new Date();
+  let timestamp = `${("0" + date.getHours()).slice(-2)}:${("0" + date.getMinutes()).slice(-2)}:${("0" + date.getSeconds()).slice(-2)} - `
+  const journal = document.getElementById("journal");
+  if (!journal.value) {
+    journal.value += timestamp
   } else {
-    if (!document.getElementById("ekg-gif").src.includes("ecg_normal.gif")) {
-    document.getElementById("ekg-gif").src = "./ecg_normal.gif"
-    }
+    journal.value += "\n" + timestamp
   }
-}
-
+})
 
 function setGaugeValue(id, value) {
   const gauge = document.getElementById(id);
@@ -307,6 +300,8 @@ function setJournal(id, text) {
 const journalSelect = document.getElementById("journal-dropdown");
 const journalArea = document.getElementById("journal");
 let currentRole = journalSelect.value;
+
+loadJournal(currentRole);
 
 function loadJournal(role) {
   journalArea.value = localStorage.getItem(role);
@@ -325,7 +320,82 @@ journalSelect.addEventListener("change", (elm) => {
 
 journalArea.addEventListener("input", () => {
   saveJournal(currentRole);
+});
+
+const openMaterialBtn = document.getElementById("material-btn");
+
+openMaterialBtn.addEventListener("click", () => {
+  if (currentRole === "nurse_notes") {
+    window.open('https://yhteistyotilat.fi/wiki08/display/FLKJ1', '_blank');
+  }
+  if (currentRole === "ergo_notes") {
+    window.open('https://asta.aspa.fi/', '_blank');
+  }
+  if (currentRole === "phys_notes") {
+
+  }
 })
+
+const canvas = document.getElementById("ecg");
+canvas.width = 600;
+canvas.height = 300;
+
+const chart = new SmoothieChart({
+  millisPerPixel: 6,
+  grid: {
+    fillStyle: '#000',
+    strokeStyle: 'rgba(0,0,0,0)',
+    lineWidth: 0,
+    verticalSections: 0,
+    millisPerLine: 0
+  },
+  labels: {
+    disabled: true
+  }
+});
+
+chart.streamTo(canvas);
+
+const series = new TimeSeries();
+chart.addTimeSeries(series, {
+  strokeStyle: '#00ff00',
+  lineWidth: 2,
+  interpolation: 'bezier'
+});
+
+let phase = 0;
+let lastTime = Date.now();
+
+function beatInterval() {
+  return 60000 / heartRate;
+}
+
+function ecg(t) {
+  if (t < 0.12) return 0.15 * Math.sin(Math.PI * t / 0.12);
+  if (t < 0.2) return 0;
+  if (t < 0.23) return -0.25;
+  if (t < 0.25) return 1.2;
+  if (t < 0.28) return -0.4;
+  if (t < 0.45) return 0;
+  if (t < 0.65) {
+    return 0.35 * Math.sin(Math.PI * (t - 0.45) / 0.2);
+  }
+  return 0;
+}
+
+setInterval(() => {
+  const now = Date.now();
+  const dt = now - lastTime;
+  lastTime = now;
+
+  phase += dt / beatInterval();
+
+  if (phase >= 1) {
+    phase -= 1; // wrap cleanly
+  }
+
+  series.append(now, ecg(phase));
+}, 16);
 
 
 

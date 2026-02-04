@@ -16,7 +16,12 @@ const cancelCaseCreation = document.getElementById("cancel-new-case");
 const cancelSimulationCreation = document.getElementById("cancel-new-simulation");
 const cancelSimulationChoosing = document.getElementById("cancel-simulations");
 
+
 let case_id = null
+
+localStorage.setItem("nurse_notes", "");
+localStorage.setItem("phys_notes", "");
+localStorage.setItem("ergo_notes", "");
 
 function decodeJwt(jwt) {
     const base64Url = jwt.split('.')[1];
@@ -302,4 +307,6 @@ cancelSimulationCreation.addEventListener("click", () => {
     viewCreateSimulations()
     }
 })
+
+
 

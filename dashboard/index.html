@@ -25,6 +25,8 @@
                         <option value="ergo_notes">Ergotherapist</option>
                         <option value="phys_notes">Physiotherapeut</option>
                     </select>
+                    <button class="button" id="timestamp-btn">Set timestamp</button>
+                    <button class="button" id="material-btn">Open material</button>
                 </div>
 
                 <textarea name="patient-journal" id="journal" placeholder="Write patient notes here..."></textarea>
@@ -32,7 +34,8 @@
 
             <div class="panel ekg">
                 <h3>EKG</h3>
-                <img id="ekg-gif" src="./ecg_normal.gif" alt="">
+                <canvas id="ecg"></canvas>
+                <script src="./smoothie.js"></script>
             </div>
 
             <div class="panel hr">
@@ -51,9 +54,9 @@
 
             <div class="panel nibp">
                 <h3>NIBP</h3>
-                <input type="number" class="gauge nibp" id="nibp-value-low" readonly>
-                <p>/</p>
                 <input type="number" class="gauge nibp" id="nibp-value-high" readonly>
+                <p>/</p>
+                <input type="number" class="gauge nibp" id="nibp-value-low" readonly>
             </div>
 
             <div class="panel glucose">
