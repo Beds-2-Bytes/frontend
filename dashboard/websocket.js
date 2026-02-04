@@ -10,9 +10,11 @@ socket.onmessage = function (event) {
     const response = JSON.parse(event.data);
     console.log(response);
     saveJournal(currentRole);
-    currentRole = response.payload.role;
-    loadJournal(currentRole);
-    document.getElementById(response.payload.id).value = response.payload.message;
+    if (response.payload.id === "journal" && response.payload.role !== currentRole) {
+        localStorage.setItem(response.payload.role, response.payload.message);
+    } else {
+        document.getElementById(response.payload.id).value = response.payload.message;
+    }
     if (response.payload.id == "hr-value") {
         heartRate = response.payload.message;
     }
@@ -45,11 +47,3 @@ journal.addEventListener("input", (elm) => {
     }
     socket.send(JSON.stringify(msg));
 });
-
-function changeRole(elm) {
-    const msg = {
-        "type": "update",
-        "payload": { "id": elm.target.id, "message": elm.target.value, "role": currentRole }
-    }
-    socket.send(JSON.stringify(msg));
-}

@@ -63,6 +63,7 @@ async function getSimsForUser() {
             <div class="row" sim_id=${sim.id}>
                 <h2 class="row-title">${sim.name}</h2>
                 <p>Case: ${sim.case_id}</p>
+                <button class="delete">Delete</button>
             </div>`
         });
 
@@ -114,6 +115,7 @@ async function viewCreateSimulations() {
             <div class="sim" case_id=${c[0].id}>
                 <h2 case_id=${c[0].id} class="row-title">${c[0].case_name}</h2>
                 <p case_id=${c[0].id}>Patient: ${c[0].patient_name}</p>
+                <button class="delete">Delete</button>
             </div>`
         });
     } catch (error) {
@@ -193,7 +195,7 @@ async function createCase() {
                 throw new Error("Something went wrong.");
             }
         } else {
-            
+
         }
 
         const data = await response.json();
@@ -217,8 +219,6 @@ async function createSimulation() {
         "state": true
     }
 
-    console.log(body)
-    
     try {
         const response = await fetch(url + "simulations/", {
             method: "POST",
@@ -236,7 +236,7 @@ async function createSimulation() {
                 throw new Error("Something went wrong.");
             }
         } else {
-            
+
         }
 
         const data = await response.json();
@@ -249,62 +249,162 @@ async function createSimulation() {
     }
 }
 
+async function deleteSimulation(sim_id) {
+    try {
+        const response = await fetch(url + "simulations/" + sim_id, {
+            method: "DELETE",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + jwt
+            }
+        });
+
+        if (!response.ok) {
+            if (response.status === 404) {
+                throw new Error("Data not found.");
+            } else {
+                throw new Error("Something went wrong.");
+            }
+        } else {
+
+        }
+
+        const data = await response.json();
+
+        console.log(data)
+
+        closeAlert();
+        document.getElementById("server-response").innerText = "Successfully removed simulation!"
+        setTimeout(function () {
+            location.reload();
+        }, 1000);
+    }
+    catch (error) {
+        document.getElementById("server-response").innerText = "Something went wrong with removing the simulation!"
+    }
+}
+
+async function deleteCase(case_id) {
+    try {
+        const response = await fetch(url + "cases/" + case_id, {
+            method: "DELETE",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + jwt
+            }
+        });
+
+        if (!response.ok) {
+            if (response.status === 404) {
+                throw new Error("Data not found.");
+            } else {
+                throw new Error("Something went wrong.");
+            }
+        } else {
+
+        }
+
+        const data = await response.json();
+
+        console.log(data)
+
+        closeAlert();
+        document.getElementById("server-response").innerText = "Successfully removed case!"
+        setTimeout(function () {
+            viewCreateSimulations();
+            document.getElementById("server-response").innerText = ""
+        }, 1000);
+    }
+    catch (error) {
+        document.getElementById("server-response").innerText = "Something went wrong with removing the case!"
+    }
+}
+
 getSimsForUser()
 
 simulations.addEventListener("click", (elm) => {
     if (elm.target.parentElement.className == "row") {
-        localStorage.setItem("sim-id", elm.target.parentElement.attributes.sim_id.value)
-        window.location.href = "../dashboard"
+        if (elm.target.className == "delete") {
+            if (document.querySelector('.alert')){
+                closeAlert();
+            }
+            simulations.innerHTML += `
+            <div class="alert">
+                <p>Are you sure you want to delete ${elm.target.parentElement.children[0].innerText}?</p>
+                <button style="background:red;color:white" onclick="deleteSimulation(${elm.target.parentElement.attributes.sim_id.value})">Delete</button>
+                <button onclick="closeAlert()">Cancel</button>
+            </div>`
+        } else {
+            localStorage.setItem("sim-id", elm.target.parentElement.attributes.sim_id.value)
+            window.location.href = "../dashboard"
+        }
     }
     if (elm.target.parentElement.className == "sim") {
-        viewnewSimulation(elm.target.attributes.case_id.value)
-        case_id = elm.target.attributes.case_id.value
+        if (elm.target.className == "delete") {
+            if (document.querySelector('.alert')){
+                closeAlert();
+            }
+            simulations.innerHTML += `
+            <div class="alert">
+                <p>Are you sure you want to delete ${elm.target.parentElement.children[0].innerText}?</p>
+                <button style="background:red;color:white" onclick="deleteCase(${elm.target.parentElement.attributes.case_id.value})">Delete</button>
+                <button onclick="closeAlert()">Cancel</button>
+            </div>`
+        } else {
+            viewnewSimulation(elm.target.attributes.case_id.value)
+            case_id = elm.target.attributes.case_id.value
+        }
     }
 })
+
+function closeAlert() {
+    document.querySelector('.alert').remove();
+}
+  
 
 createSimulationBtn.addEventListener("click", (elm) => {
     if (isTeacher) {
         viewCreateSimulations();
-    } 
+    }
 })
 
 createCaseBtn.addEventListener("click", () => {
     if (isTeacher) {
         viewCreateCases();
-    }  
+    }
 })
 
 submitCaseBtn.addEventListener("click", (elm) => {
     if (isTeacher) {
-    createCase()
-    viewCreateSimulations()
+        createCase()
+        viewCreateSimulations()
     }
 })
 
 cancelCaseCreation.addEventListener("click", () => {
     if (isTeacher) {
-    viewCreateSimulations()
+        viewCreateSimulations()
     }
 })
 
 submitSimulationBtn.addEventListener("click", () => {
     if (isTeacher) {
-    createSimulation()
-    setTimeout(function() {
-        location.reload();
-    }, 1000);
+        createSimulation()
+        setTimeout(function () {
+            location.reload();
+        }, 1000);
     }
 })
 
 cancelSimulationChoosing.addEventListener("click", () => {
     if (isTeacher) {
-    location.reload()
+        location.reload()
     }
 })
 
 cancelSimulationCreation.addEventListener("click", () => {
     if (isTeacher) {
-    viewCreateSimulations()
+        viewCreateSimulations()
     }
 })
 

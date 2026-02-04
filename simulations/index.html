@@ -54,12 +54,12 @@
                     <input id="spo2" type="number" required aria-required="true" value="94">
                 </div>
                 <div class="values">
-                    <label for="nibp-low">Blood pressure (low)</label>
-                    <input id="nibp-low" type="number" required aria-required="true" value="124">
-                </div>
-                <div class="values">
                     <label for="nibp-high">Blood pressure (high)</label>
                     <input id="nibp-high" type="number" required aria-required="true" value="144">
+                </div>
+                <div class="values">
+                    <label for="nibp-low">Blood pressure (low)</label>
+                    <input id="nibp-low" type="number" required aria-required="true" value="82">
                 </div>
             </div>
 
@@ -78,11 +78,10 @@
             <label for="sim-passphrase">Passphrase (optional)</label>
             <input id="sim-passphrase" type="text" placeholder="A passphrase to restrict access">
 
-            <p id="server-response"></p>
-
             <button type="button" class="primary" id="create-new-simulation">Create simulation</button>
             <button type="button" id="cancel-new-simulation">Cancel</button>
         </div>
+        <p id="server-response"></p>
     </main>
 </body>
 
