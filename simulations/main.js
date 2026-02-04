@@ -63,7 +63,7 @@ async function getSimsForUser() {
             <div class="row" sim_id=${sim.id}>
                 <h2 class="row-title">${sim.name}</h2>
                 <p>Case: ${sim.case_id}</p>
-                <button class="delete">Delete</button>
+                ${isTeacher ? '<button class="delete">Delete</button>' : ""}
             </div>`
         });
 
@@ -115,7 +115,7 @@ async function viewCreateSimulations() {
             <div class="sim" case_id=${c[0].id}>
                 <h2 case_id=${c[0].id} class="row-title">${c[0].case_name}</h2>
                 <p case_id=${c[0].id}>Patient: ${c[0].patient_name}</p>
-                <button class="delete">Delete</button>
+                ${isTeacher ? '<button class="delete">Delete</button>' : ""}
             </div>`
         });
     } catch (error) {
