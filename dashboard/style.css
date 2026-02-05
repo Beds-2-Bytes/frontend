@@ -220,7 +220,7 @@ canvas {
     position: relative;
     padding: 20px;
     background: #000;
-    overflow-y: auto;
+    overflow: hidden;
     color: white;
     border-radius: 5px;
 }
