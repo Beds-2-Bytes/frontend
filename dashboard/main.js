@@ -105,6 +105,11 @@ document.getElementById("user_icon").addEventListener("click", () => {
   openUserPopup()
 })
 
+// Report button function
+document.getElementById("report_icon").addEventListener("click", () => {
+  openReportPopup()
+})
+
 // Close popup
 window.onkeydown = function (e) {
   if (e.key == "Escape" && document.querySelector(".popup").style.display == "block") {
@@ -146,6 +151,19 @@ function openUserPopup() {
                     <p id="patient-problem">${caseData.base_problem}</p>
                 </div>
             </div>`
+}
+
+function openReportPopup() {
+  document.querySelector(".popup").style.display = "block";
+  document.querySelector(".dashboard").style.opacity = "0.5"
+  document.querySelector(".dashboard").style.filter = "blur(4px)"
+
+  document.getElementById("popup-title").innerHTML = "Patient Report"
+  document.getElementById("popup-content").innerHTML = ""
+  document.getElementById("popup-content").innerHTML = `
+  <div id="popup-content-report">
+    <h3>Current Status / Anamnesis</h3>
+  </div>`
 }
 
 async function openImagePopup() {
@@ -336,8 +354,8 @@ openMaterialBtn.addEventListener("click", () => {
 })
 
 const canvas = document.getElementById("ecg");
-canvas.width = 600;
-canvas.height = 300;
+canvas.width = 300;
+canvas.height = 150;
 
 const chart = new SmoothieChart({
   millisPerPixel: 6,
@@ -359,15 +377,41 @@ const series = new TimeSeries();
 chart.addTimeSeries(series, {
   strokeStyle: '#00ff00',
   lineWidth: 2,
-  interpolation: 'bezier'
+  interpolation: 'bezier',
+  maxValue: 1.5,
+  minValue: -0.6
 });
 
-let phase = 0;
-let lastTime = Date.now();
+const SAMPLE_RATE = 250;
+const DT = 1 / SAMPLE_RATE;
 
-function beatInterval() {
-  return 60000 / heartRate;
+let phase = 0;
+let lastTime = performance.now();
+let accumulator = 0;
+let sampleTime = Date.now();
+
+function animate(now) {
+  const elapsed = (now - lastTime) / 1000;
+  lastTime = now;
+  accumulator += elapsed;
+
+  const beatDuration = 60 / heartRate;
+
+  while (accumulator >= DT) {
+    phase += DT / beatDuration;
+    if (phase >= 1) phase -= 1;
+
+    series.append(sampleTime, ecg(phase));
+    sampleTime += DT * 1000;
+
+    accumulator -= DT;
+  }
+
+  requestAnimationFrame(animate);
 }
+
+requestAnimationFrame(animate);
+
 
 function ecg(t) {
   if (t < 0.12) return 0.15 * Math.sin(Math.PI * t / 0.12);
@@ -382,19 +426,6 @@ function ecg(t) {
   return 0;
 }
 
-setInterval(() => {
-  const now = Date.now();
-  const dt = now - lastTime;
-  lastTime = now;
-
-  phase += dt / beatInterval();
-
-  if (phase >= 1) {
-    phase -= 1; // wrap cleanly
-  }
-
-  series.append(now, ecg(phase));
-}, 16);
 
 
 

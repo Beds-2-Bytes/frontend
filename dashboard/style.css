@@ -5,7 +5,7 @@ body {
 
 canvas {
     display: block;
-    width: 30vw;
+    width: 25vw;
     height: 20vh;
 }
 
@@ -48,6 +48,11 @@ canvas {
     height: 80%;
 }
 
+#popup-content-report {
+    display: flex;
+    justify-content: center;
+}
+
 #popup-content-user {
     display: grid;
     grid-template-columns: 1.4fr 0.6fr;
@@ -62,10 +67,12 @@ canvas {
 
 #patient-text {
     width: 35vw;
+    max-height: 40vh;
+    overflow: scroll;
     font-size: 18px;
     font-family: 'Courier New', Courier, monospace;
     background: #1E1E1E;
-    padding: 10px;
+    padding: 20px;
     border-radius: 5px;
 }
 
@@ -235,12 +242,16 @@ canvas {
     right: 10px;
 }
 
-.journal>#picture_icon {
+.journal>#report_icon {
     right: 70px;
 }
 
-.journal>#call_icon {
+.journal>#picture_icon {
     right: 130px;
+}
+
+.journal>#call_icon {
+    right: 190px;
 }
 
 .journal>img:hover {
@@ -283,6 +294,7 @@ canvas {
     pointer-events: none;
     font-size: 6rem;
     text-align: center;
+    -moz-appearance: textfield;
 }
 
 .nibp {
@@ -332,17 +344,11 @@ h2 {
     cursor: pointer;
 }
 
-#call_icon,
-#picture_icon,
-#user_icon,
-#popup-exit-icon {
+.icon-btn {
     opacity: 50%;
 }
 
-#call_icon:hover,
-#picture_icon:hover,
-#user_icon:hover,
-#popup-exit-icon:hover {
+.icon-btn:hover {
     opacity: 100%;
 }
 
