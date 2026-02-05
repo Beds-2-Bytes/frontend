@@ -142,7 +142,7 @@ function openUserPopup() {
   <div id="popup-content-user">
                 <div id="patient-text-area">
                     <p id="patient-text">${caseData.start_point}</p>
-                    <p id="ai-notice-text">This summary is made by AI, it can make mistakes.</p>
+                    <p id="ai-notice-text">AI can make mistakes, including about people, so double check it. <a href='https://tietosuoja.fi/en/ai-systems-and-data-protection' target='_blank'>Your privacy and AI https://tietosuoja.fi/en/ai-systems-and-data-protection</a></p>
                 </div>
                 <div id="patient-info">
                     <img src="user_icon.png" alt="Image of patient">

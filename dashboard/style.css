@@ -68,7 +68,7 @@ canvas {
 #patient-text {
     width: 35vw;
     max-height: 40vh;
-    overflow: scroll;
+    overflow-y: scroll;
     font-size: 18px;
     font-family: 'Courier New', Courier, monospace;
     background: #1E1E1E;
@@ -107,6 +107,10 @@ canvas {
     left: 10px;
     font-size: 12px;
     opacity: 70%;
+}
+
+#ai-notice-text>a {
+    color: white;
 }
 
 #image-upload {
