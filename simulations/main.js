@@ -167,6 +167,8 @@ async function createCase() {
         "patient_id": document.getElementById("patient-id").value,
         "base_problem": document.getElementById("patient-problem").value,
         "start_point": document.getElementById("starting-point").value,
+        "medication_list": document.getElementById("medication-list").value,
+        "lab_samples": document.getElementById("lab-samples").value,
         "base_values": {
             "bt": document.getElementById("bt").value,
             "hr": document.getElementById("hr").value,
@@ -175,6 +177,7 @@ async function createCase() {
             "nibp_low": document.getElementById("nibp-low").value,
             "nibp_high": document.getElementById("nibp-high").value
         },
+        "ai_summary": document.getElementById("ai-summary").value,
         "learning_goals": document.getElementById("learning-goal").value
     }
 

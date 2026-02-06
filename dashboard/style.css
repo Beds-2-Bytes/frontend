@@ -50,7 +50,27 @@ canvas {
 
 #popup-content-report {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    height: 110%;
+    overflow-y: scroll;
+}
+
+.report-tile {
+    background: #1E1E1E;
+    margin: 20px;
+    border-radius: 5px;
+}
+
+.report-title {
+    margin-left: 20px;
+}
+
+.report-text {
+    margin-left: 20px;
+    margin-right: 20px;
+    margin-top: 0;
+    font-size: 18px;
+    font-family: 'Courier New', Courier, monospace;
 }
 
 #popup-content-user {

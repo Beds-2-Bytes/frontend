@@ -141,7 +141,7 @@ function openUserPopup() {
   document.getElementById("popup-content").innerHTML = `
   <div id="popup-content-user">
                 <div id="patient-text-area">
-                    <p id="patient-text">${caseData.start_point}</p>
+                    <p id="patient-text">${caseData.ai_summary}</p>
                     <p id="ai-notice-text">AI can make mistakes, including about people, so double check it. <a href='https://tietosuoja.fi/en/ai-systems-and-data-protection' target='_blank'>Your privacy and AI https://tietosuoja.fi/en/ai-systems-and-data-protection</a></p>
                 </div>
                 <div id="patient-info">
@@ -162,7 +162,18 @@ function openReportPopup() {
   document.getElementById("popup-content").innerHTML = ""
   document.getElementById("popup-content").innerHTML = `
   <div id="popup-content-report">
-    <h3>Current Status / Anamnesis</h3>
+    <div class="report-tile">
+      <h3 class="report-title">Current Status / Anamnesis</h3>
+      <p class="report-text">${caseData.start_point}</p>
+    </div>
+    <div class="report-tile">
+      <h3 class="report-title">Medication list</h3>
+      <p class="report-text">${caseData.medication_list}</p>
+    </div>
+    <div class="report-tile">
+      <h3 class="report-title">Labsamples</h3>
+      <p class="report-text">${caseData.lab_samples}</p>
+    </div>
   </div>`
 }
 
