@@ -304,15 +304,18 @@ document.addEventListener("click", (elm) => {
 
 const setTimestampBtn = document.getElementById("timestamp-btn");
 
-setTimestampBtn.addEventListener("click", () => {
+setTimestampBtn.addEventListener("click", (e) => {
+  e.preventDefault();
   let date = new Date();
-  let timestamp = `${("0" + date.getHours()).slice(-2)}:${("0" + date.getMinutes()).slice(-2)}:${("0" + date.getSeconds()).slice(-2)} - `
+  let timestamp = `· ${("0" + date.getHours()).slice(-2)}:${("0" + date.getMinutes()).slice(-2)}:${("0" + date.getSeconds()).slice(-2)} - `
   const journal = document.getElementById("journal");
-  if (!journal.value) {
-    journal.value += timestamp
-  } else {
-    journal.value += "\n" + timestamp
-  }
+  const start = journal.selectionStart;
+  const end = journal.selectionEnd;
+  journal.value = journal.value.slice(0, start) + timestamp + journal.value.slice(end);
+
+  const cursorPos = start + timestamp.length;
+  journal.setSelectionRange(cursorPos, cursorPos);
+  journal.focus();
 })
 
 function setGaugeValue(id, value) {
