@@ -19,8 +19,48 @@ const cancelSimulationChoosing = document.getElementById("cancel-simulations");
 
 let case_id = null
 
-localStorage.setItem("nurse_notes", "");
-localStorage.setItem("phys_notes", "");
+localStorage.setItem("nurse_notes", `NURSING DIAGNOSIS
+
+· FinCC Component (e.g., pain, circulation, breathing)
+
+· Nursing Diagnosis (reason of care)
+
+· Problem Specification (e.g. Sharp pain in incision area, aggravated by movement)
+
+NURSING INTERVENTIONS
+
+· Target Goal (e.g. Pain level < 3/10 within 1 hour)
+
+· Nursing Intervention (e.g., pain medication)
+
+· Implementation Details (e.g. Administered Paracetamol 1g IV. Positioned patient for comfort).
+
+OUTCOME
+
+· Action Status (the outcome of the care plan, eg. planned, implemented, cancelled)`);
+localStorage.setItem("phys_notes", `OBSERVATION AND EXAMINATION (ICF-classifcation) 
+
+· ICF-classification (eg. Body function, activities, participation) 
+
+· Physiotherapeutic Diagnosis (reason of care) 
+
+· Functional capacity (eg. Physical, mental, cognitive, environment)
+
+PHYSIOTHERAPEUTIC INTERVENTIONS 
+
+· Target goal (eg. less pain and more mobility in the knee) 
+
+· Rehabilitation 
+
+· Implementation (mid-evaluation and final evaluation)
+
+IMPLEMENTATION AND EVALUATION OF REHABILITATION 
+
+· Action status: 
+
+· Outcome details: 
+
+· Functional capacity measures:`);
 localStorage.setItem("ergo_notes", "");
 
 function decodeJwt(jwt) {

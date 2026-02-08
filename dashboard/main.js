@@ -80,7 +80,6 @@ async function getSimulation() {
 
     const data = await response.json();
 
-    //console.log(data)
     getCase(data.case_id)
 
   } catch (error) {
