@@ -362,7 +362,7 @@ openMaterialBtn.addEventListener("click", () => {
     window.open('https://asta.aspa.fi/', '_blank');
   }
   if (currentRole === "phys_notes") {
-
+    window.open('https://www.kuntaliitto.fi/julkaisut/2018/1892-fysioterapianimikkeisto-nomenklatur-fysioterapi', '_blank');
   }
 })
 
