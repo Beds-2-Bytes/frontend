@@ -12,12 +12,16 @@ const newCase = document.getElementById("new-case");
 const newSimulation = document.getElementById("new-simulation");
 const submitCaseBtn = document.getElementById("create-new-case");
 const submitSimulationBtn = document.getElementById("create-new-simulation")
+const submitEditSimulation = document.getElementById("edit-simulation");
+const submitviewEditCase = document.getElementById("edit-case");
 const cancelCaseCreation = document.getElementById("cancel-new-case");
+const cancelSimulationEdit = document.getElementById("cancel-sim-edit");
 const cancelSimulationCreation = document.getElementById("cancel-new-simulation");
 const cancelSimulationChoosing = document.getElementById("cancel-simulations");
 
 
 let case_id = null
+let sim_id = null
 
 localStorage.setItem("nurse_notes", `NURSING DIAGNOSIS
 
@@ -98,12 +102,11 @@ async function getSimsForUser() {
         const data = await response.json();
 
         data.forEach(sim => {
-            console.log(sim);
             simulations.innerHTML += `
             <div class="row" sim_id=${sim.id}>
                 <h2 class="row-title">${sim.name}</h2>
-                <p>Case: ${sim.case_id}</p>
-                ${isTeacher ? '<button class="delete">Delete</button>' : ""}
+                <p>${sim.case.case_name}</p>
+                ${isTeacher ? '<button class="edit">Edit</button><button class="delete">Delete</button>' : ""}
             </div>`
         });
 
@@ -119,6 +122,142 @@ function viewCreateCases() {
     newCase.style.display = "block"
     createCaseBtn.style.display = "none"
     cancelSimulationChoosing.style.display = "none"
+}
+
+async function viewEditCase() {
+    simulationTitle.innerText = "Edit case"
+    createSimulationBtn.style.display = "none"
+    simulations.innerHTML = ""
+    newCase.style.display = "block"
+    createCaseBtn.style.display = "none"
+    cancelSimulationChoosing.style.display = "none"
+    submitCaseBtn.style.display = "none"
+
+    try {
+        const response = await fetch(url + "cases/" + case_id, {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + jwt
+            }
+        });
+
+        const data = await response.json();
+
+    document.getElementById("case-name").value = data.case_name;
+    document.getElementById("patient-name").value = data.patient_name;
+    document.getElementById("patient-id").value = data.patient_id;
+    document.getElementById("patient-problem").value = data.base_problem;
+    document.getElementById("starting-point").value = data.start_point;
+    document.getElementById("medication-list").value = data.medication_list;
+    document.getElementById("lab-samples").value = data.lab_samples;
+    document.getElementById("bt").value = data.base_values.bt;
+    document.getElementById("hr").value = data.base_values.hr;
+    document.getElementById("gluc").value = data.base_values.gluc;
+    document.getElementById("spo2").value = data.base_values.spo2;
+    document.getElementById("nibp-low").value = data.base_values.nibp_low;
+    document.getElementById("nibp-high").value = data.base_values.nibp_high;
+    document.getElementById("ai-summary").value = data.ai_summary;
+    document.getElementById("learning-goal").value = data.learning_goals;
+
+    } catch (error) {
+        console.error("Getting case info failed:", error.message);
+    }
+}
+
+async function editCase() {
+    const body = {
+        "user_id": decoded.sub,
+        "case_name": document.getElementById("case-name").value,
+        "patient_name": document.getElementById("patient-name").value,
+        "patient_id": document.getElementById("patient-id").value,
+        "base_problem": document.getElementById("patient-problem").value,
+        "start_point": document.getElementById("starting-point").value,
+        "medication_list": document.getElementById("medication-list").value,
+        "lab_samples": document.getElementById("lab-samples").value,
+        "base_values": {
+            "bt": document.getElementById("bt").value,
+            "hr": document.getElementById("hr").value,
+            "gluc": document.getElementById("gluc").value,
+            "spo2": document.getElementById("spo2").value,
+            "nibp_low": document.getElementById("nibp-low").value,
+            "nibp_high": document.getElementById("nibp-high").value
+        },
+        "ai_summary": document.getElementById("ai-summary").value,
+        "learning_goals": document.getElementById("learning-goal").value
+    }
+
+    try {
+        const response = await fetch(url + "cases/" + case_id, {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + jwt
+            },
+            body: JSON.stringify(body)
+        });
+
+        const data = await response.json();
+        document.getElementById("server-response").innerText = "Successfully edited case!"
+    } catch (error) {
+        console.error("Failed to edit case:", error.message);
+        document.getElementById("server-response").innerText = "Failed to edit case!"
+    }
+}
+
+async function viewEditSimulation() {
+    simulationTitle.innerText = "Edit simulation"
+    createSimulationBtn.style.display = "none"
+    createCaseBtn.style.display = "none"
+    cancelSimulationChoosing.style.display = "none"
+    cancelSimulationCreation.style.display = "none"
+    submitSimulationBtn.style.display = "none"
+    simulations.innerHTML = ""
+    newSimulation.style.display = "block"
+    cancelSimulationEdit.style.display = "initial"
+
+    try {
+        const response = await fetch(url + "simulations/" + sim_id, {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + jwt
+            }
+        });
+
+        const data = await response.json();
+
+        document.getElementById("sim-name").value = data.name;
+        document.getElementById("sim-passphrase").value = data.passphrase ? data.passphrase : "";
+    } catch (error) {
+        console.error("Getting simulation info failed:", error.message);
+    }
+
+    
+}
+
+async function editSimulation() {
+    const body = {
+        "name": document.getElementById("sim-name").value,
+        "passphrase": document.getElementById("sim-passphrase").value
+    }
+
+    try {
+        const response = await fetch(url + "simulations/" + sim_id, {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + jwt
+            },
+            body: JSON.stringify(body)
+        });
+
+        const data = await response.json();
+        document.getElementById("server-response").innerText = "Successfully edited simulation!"
+    } catch (error) {
+        console.error("Failed to edit simulation:", error.message);
+        document.getElementById("server-response").innerText = "Failed to edit simulation!"
+    }
 }
 
 async function viewCreateSimulations() {
@@ -150,12 +289,11 @@ async function viewCreateSimulations() {
         const data = await response.json();
 
         data.forEach(c => {
-            console.log(c[0]);
             simulations.innerHTML += `
             <div class="sim" case_id=${c[0].id}>
                 <h2 case_id=${c[0].id} class="row-title">${c[0].case_name}</h2>
                 <p case_id=${c[0].id}>Patient: ${c[0].patient_name}</p>
-                ${isTeacher ? '<button class="delete">Delete</button>' : ""}
+                ${isTeacher ? '<button class="edit">Edit</button><button class="delete">Delete</button>' : ""}
             </div>`
         });
     } catch (error) {
@@ -163,14 +301,14 @@ async function viewCreateSimulations() {
     }
 }
 
-async function viewnewSimulation(case_id) {
+async function viewnewSimulation(id) {
     createCaseBtn.style.display = "none"
     cancelSimulationChoosing.style.display = "none"
     simulations.innerHTML = ""
     newSimulation.style.display = "block"
 
     try {
-        const response = await fetch(url + "cases/" + case_id, {
+        const response = await fetch(url + "cases/" + id, {
             method: "GET",
             headers: {
                 "Content-Type": "application/json",
@@ -188,7 +326,7 @@ async function viewnewSimulation(case_id) {
 
         const data = await response.json();
 
-        document.getElementById("case-information").innerHTML += `
+        document.getElementById("case-information").innerHTML = `
         <p>${data.case_name}</p>
         <p>${data.patient_name} (${data.patient_id})</p>
         `
@@ -243,7 +381,6 @@ async function createCase() {
 
         const data = await response.json();
 
-        console.log(data)
     }
     catch (error) {
 
@@ -284,7 +421,6 @@ async function createSimulation() {
 
         const data = await response.json();
 
-        console.log(data)
         document.getElementById("server-response").innerText = "Successfully created simulation!"
     }
     catch (error) {
@@ -292,9 +428,9 @@ async function createSimulation() {
     }
 }
 
-async function deleteSimulation(sim_id) {
+async function deleteSimulation(id) {
     try {
-        const response = await fetch(url + "simulations/" + sim_id, {
+        const response = await fetch(url + "simulations/" + id, {
             method: "DELETE",
             headers: {
                 "Content-Type": "application/json",
@@ -314,7 +450,6 @@ async function deleteSimulation(sim_id) {
 
         const data = await response.json();
 
-        console.log(data)
 
         closeAlert();
         document.getElementById("server-response").innerText = "Successfully removed simulation!"
@@ -327,9 +462,9 @@ async function deleteSimulation(sim_id) {
     }
 }
 
-async function deleteCase(case_id) {
+async function deleteCase(id) {
     try {
-        const response = await fetch(url + "cases/" + case_id, {
+        const response = await fetch(url + "cases/" + id, {
             method: "DELETE",
             headers: {
                 "Content-Type": "application/json",
@@ -349,7 +484,6 @@ async function deleteCase(case_id) {
 
         const data = await response.json();
 
-        console.log(data)
 
         closeAlert();
         document.getElementById("server-response").innerText = "Successfully removed case!"
@@ -377,6 +511,9 @@ simulations.addEventListener("click", (elm) => {
                 <button style="background:red;color:white" onclick="deleteSimulation(${elm.target.parentElement.attributes.sim_id.value})">Delete</button>
                 <button onclick="closeAlert()">Cancel</button>
             </div>`
+        } else if (elm.target.className == "edit") {
+            sim_id = elm.target.parentElement.attributes.sim_id.value;
+            viewEditSimulation();
         } else {
             localStorage.setItem("sim-id", elm.target.parentElement.attributes.sim_id.value)
             window.location.href = "../dashboard"
@@ -393,6 +530,9 @@ simulations.addEventListener("click", (elm) => {
                 <button style="background:red;color:white" onclick="deleteCase(${elm.target.parentElement.attributes.case_id.value})">Delete</button>
                 <button onclick="closeAlert()">Cancel</button>
             </div>`
+        } else if (elm.target.className == "edit") {
+            case_id = elm.target.parentElement.attributes.case_id.value;
+            viewEditCase();
         } else {
             viewnewSimulation(elm.target.attributes.case_id.value)
             case_id = elm.target.attributes.case_id.value
@@ -405,7 +545,7 @@ function closeAlert() {
 }
   
 
-createSimulationBtn.addEventListener("click", (elm) => {
+createSimulationBtn.addEventListener("click", () => {
     if (isTeacher) {
         viewCreateSimulations();
     }
@@ -417,16 +557,26 @@ createCaseBtn.addEventListener("click", () => {
     }
 })
 
-submitCaseBtn.addEventListener("click", (elm) => {
+submitCaseBtn.addEventListener("click", () => {
     if (isTeacher) {
         createCase()
         viewCreateSimulations()
     }
 })
 
+submitviewEditCase.addEventListener("click", () => {
+    if (isTeacher) {
+        editCase();
+        setTimeout(function () {
+            viewCreateSimulations();
+            document.getElementById("server-response").innerText = "";
+        }, 1000);
+    }
+})
+
 cancelCaseCreation.addEventListener("click", () => {
     if (isTeacher) {
-        viewCreateSimulations()
+        viewCreateSimulations();
     }
 })
 
@@ -439,13 +589,28 @@ submitSimulationBtn.addEventListener("click", () => {
     }
 })
 
+submitEditSimulation.addEventListener("click", () => {
+    if (isTeacher) {
+        editSimulation();
+        setTimeout(function () {
+            location.reload();
+        }, 1000);
+    }
+})
+
+cancelSimulationEdit.addEventListener("click", () => {
+    if (isTeacher) {
+        location.reload()
+    }
+})
+
 cancelSimulationChoosing.addEventListener("click", () => {
     if (isTeacher) {
         location.reload()
     }
 })
 
-cancelSimulationCreation.addEventListener("click", () => {
+cancelSimulationCreation.addEventListener("click", (elm) => {
     if (isTeacher) {
         viewCreateSimulations()
     }
