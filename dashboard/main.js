@@ -8,6 +8,7 @@ let images = [];
 let imageIndex = 0;
 let heartRate = 0;
 const isTeacher = role === "teacher";
+const isAdmin = role === "admin";
 
 function decodeJwt(jwt) {
   const base64Url = jwt.split('.')[1];
@@ -20,7 +21,7 @@ function decodeJwt(jwt) {
 }
 
 document.querySelectorAll(".gauge").forEach(input => {
-  input.readOnly = !isTeacher;
+  input.readOnly = !isTeacher && !isAdmin;
 });
 
 async function getCase(case_id) {

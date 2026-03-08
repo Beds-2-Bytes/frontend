@@ -3,6 +3,7 @@ const jwt = localStorage.getItem("jwt");
 const decoded = decodeJwt(jwt);
 const role = decoded.role;
 const isTeacher = role === "teacher";
+const isAdmin = role === "admin";
 const simulations = document.getElementById("simulations");
 const simulationTitle = document.getElementById("simulations-title");
 const simulationsTop = document.getElementById("simulations-top");
@@ -77,7 +78,7 @@ function decodeJwt(jwt) {
     return JSON.parse(jsonPayload);
 }
 
-if (!isTeacher) {
+if (!isTeacher && !isAdmin) {
     createSimulationBtn.style.display = "none";
 }
 
@@ -106,7 +107,7 @@ async function getSimsForUser() {
             <div class="row" sim_id=${sim.id}>
                 <h2 class="row-title">${sim.name}</h2>
                 <p>${sim.case.case_name}</p>
-                ${isTeacher ? '<button class="edit">Edit</button><button class="delete">Delete</button>' : ""}
+                ${isAdmin ? '<button class="edit">Edit</button><button class="delete">Delete</button>' : ""}
             </div>`
         });
 
@@ -293,7 +294,7 @@ async function viewCreateSimulations() {
             <div class="sim" case_id=${c[0].id}>
                 <h2 case_id=${c[0].id} class="row-title">${c[0].case_name}</h2>
                 <p case_id=${c[0].id}>Patient: ${c[0].patient_name}</p>
-                ${isTeacher ? '<button class="edit">Edit</button><button class="delete">Delete</button>' : ""}
+                ${isAdmin ? '<button class="edit">Edit</button><button class="delete">Delete</button>' : ""}
             </div>`
         });
     } catch (error) {
@@ -546,26 +547,26 @@ function closeAlert() {
   
 
 createSimulationBtn.addEventListener("click", () => {
-    if (isTeacher) {
+    if (isTeacher || isAdmin) {
         viewCreateSimulations();
     }
 })
 
 createCaseBtn.addEventListener("click", () => {
-    if (isTeacher) {
+    if (isAdmin) {
         viewCreateCases();
     }
 })
 
 submitCaseBtn.addEventListener("click", () => {
-    if (isTeacher) {
+    if (isAdmin) {
         createCase()
         viewCreateSimulations()
     }
 })
 
 submitviewEditCase.addEventListener("click", () => {
-    if (isTeacher) {
+    if (isAdmin) {
         editCase();
         setTimeout(function () {
             viewCreateSimulations();
@@ -575,13 +576,13 @@ submitviewEditCase.addEventListener("click", () => {
 })
 
 cancelCaseCreation.addEventListener("click", () => {
-    if (isTeacher) {
+    if (isAdmin) {
         viewCreateSimulations();
     }
 })
 
 submitSimulationBtn.addEventListener("click", () => {
-    if (isTeacher) {
+    if (isTeacher || isAdmin) {
         createSimulation()
         setTimeout(function () {
             location.reload();
@@ -590,7 +591,7 @@ submitSimulationBtn.addEventListener("click", () => {
 })
 
 submitEditSimulation.addEventListener("click", () => {
-    if (isTeacher) {
+    if (isTeacher || isAdmin) {
         editSimulation();
         setTimeout(function () {
             location.reload();
@@ -599,19 +600,19 @@ submitEditSimulation.addEventListener("click", () => {
 })
 
 cancelSimulationEdit.addEventListener("click", () => {
-    if (isTeacher) {
+    if (isTeacher || isAdmin) {
         location.reload()
     }
 })
 
 cancelSimulationChoosing.addEventListener("click", () => {
-    if (isTeacher) {
+    if (isTeacher || isAdmin) {
         location.reload()
     }
 })
 
 cancelSimulationCreation.addEventListener("click", (elm) => {
-    if (isTeacher) {
+    if (isTeacher || isAdmin) {
         viewCreateSimulations()
     }
 })
